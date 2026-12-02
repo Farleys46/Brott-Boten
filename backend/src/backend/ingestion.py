@@ -10,7 +10,11 @@ class BBalkenChunk(BaseModel):
     paragraf: str
     raw_text: str
     context_text: str
+    status: str = "framtida"
+    upphavd: bool = False
 
+
+UPPHAVD_RE = re.compile(r"\s*har\s+(upphört att gälla|u?pp?hävts|betecknats)", re.IGNORECASE)
 
 def clean_markdown(text: str) -> str:
     """Tvättar unicode, normaliserar avvikande paragrafer i 26 kap. och klipper bort header/övergångsbestämmelser."""
@@ -60,6 +64,12 @@ def clean_paragraph_tail(text: str) -> str:
             break
     return "\n".join(lines).strip()
 
+def bestam_status(text: str) -> tuple[str, bool]:
+    start = text[:60].lower().lstrip("_/ ")
+    status = "framtida" if start.startswith("träder i kraft") else "gällande"
+    upphavd = bool(UPPHAVD_RE.match(text))
+    return status, upphavd
+
 
 def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
     """Läser brottsbalken.md och delar upp den i en chunk per paragraf (§)."""
@@ -102,6 +112,7 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
                 f"{paragraf_text}"
             )
 
+            status, upphavd = bestam_status(paragraf_text)
             chunks.append(
                 BBalkenChunk(
                     chunk_id=chunk_id,
@@ -110,11 +121,16 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
                     paragraf=paragraf_nr,
                     raw_text=paragraf_text,
                     context_text=context_text,
+                    status=status,
+                    upphavd=upphavd,
                 )
             )
 
     return chunks
 
+def sokbara_chunks(chunks: list[BBalkenChunk]) -> list[BBalkenChunk]:
+    """Bara paragrafer som gäller idag och har lagtext."""
+    return [c for c in chunks if c.status == "gällande" and not c.upphavd]
 
 if __name__ == "__main__":
     md_file = Path(__file__).parent / "brottsbalken.md"
