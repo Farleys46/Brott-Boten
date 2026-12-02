@@ -84,11 +84,7 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
         # Splitta enbart på fetstilta paragrafer i början av rad ("**1 §**", "**4 a §**")
         paragraf_parts = re.split(r"(?m)^\*\*(\d+\s*[a-z]?\s*§)\*\*\s*", kapitel_body)
 
-        # Kolla om hela kapitlet är en framtida lydelse
-        kapitel_is_inactive = (
-            "träder i kraft" in kapitel_titel.lower()
-            or "träder i kraft" in paragraf_parts[0].lower()
-        )
+
 
         for j in range(1, len(paragraf_parts), 2):
             paragraf_nr = re.sub(r"\s+", " ", paragraf_parts[j]).strip()
@@ -107,8 +103,7 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
             # Flagga som inaktiv om den är framtida, upphävd eller en dubblett (t.ex. nya 27 kap.)
             lower_text = paragraf_text.lower()
             is_inactive = (
-                kapitel_is_inactive
-                or is_duplicate
+                is_duplicate
                 or "träder i kraft" in lower_text
                 or "har upphävts" in lower_text
             )
