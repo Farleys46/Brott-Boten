@@ -16,7 +16,7 @@ Justitiedepartementet L5
 1962-12-21
 
 **Ändrad**:
-t.o.m. SFS 2026:1656
+t.o.m. SFS 2026:1976
 
 **Övrig text**:
 Rättelsesida 2019:310 har iakttagits.
@@ -61,7 +61,6 @@ Rättelsesida 2019:310 har iakttagits.
 - TREDJE AVDELNINGEN
 - [25 kap. Om böter m.m.](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/#K25)
 - [26 kap. Om fängelse](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/#K26)
-- [26 kap. Om den tillämpliga straffskalan](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/#K26)
 - [27 kap. Om villkorlig dom](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/#K27)
 - [27 kap. Om tilläggssanktioner till villkorligt fängelse](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/#K27)
 - [28 kap. Om skyddstillsyn](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/#K28)
@@ -814,6 +813,10 @@ Den som begår en gärning som avses i första stycket mot en person som inte ha
 
 Är ett brott som avses i första eller andra stycket att anse som grovt, döms för grov människoexploatering till fängelse i lägst två och högst tio år. Vid bedömningen av om brottet är grovt ska det särskilt beaktas om gärningen avsett en verksamhet som bedrivits i större omfattning, medfört betydande vinning eller inneburit ett särskilt hänsynslöst utnyttjande av annan. _Lag (2018:601)_.
 
+**1 c §** _/Träder i kraft I:2027-01-01/_
+Den som, i annat fall än vad som avses i 1 a eller
+1 b §, nyttjar en tjänst som utförs av en person som en följd av att han eller hon är utsatt för människohandel eller människoexploatering, döms för olaga nyttjande av tjänst till fängelse i högst fyra år. _Lag (2026:1976)_.
+
 **2 §**   Den som i annat fall än som sägs i 1 eller 1 a § för bort eller spärrar in någon eller på annat sätt berövar honom eller henne friheten, döms för olaga frihetsberövande till fängelse, lägst ett och högst tio år.
 
 Är brottet mindre grovt, döms till böter eller fängelse i högst två år. _Lag (2002:436)_.
@@ -1014,7 +1017,11 @@ _Lag (2013:366)_.
 
 Är brottet grovt, döms för grovt dataintrång till fängelse i lägst ett och högst åtta år. Vid bedömningen av om brottet är grovt ska det särskilt beaktas om gärningen har orsakat allvarlig skada eller avsett ett stort antal uppgifter eller annars varit av särskilt farlig art. _Lag (2026:1318)_.
 
-**10 §**   För försök, förberedelse eller stämpling till människorov, människohandel, grov människoexploatering, olaga frihetsberövande, äktenskapstvång eller barnäktenskapsbrott och för underlåtenhet att avslöja eller förhindra ett sådant brott döms det till ansvar enligt 23 kap. Detsamma gäller för försök, förberedelse eller stämpling till människoexploatering, grovt olaga tvång, grovt olaga hot, grovt hemfridsbrott eller grovt olaga intrång och för försök till äktenskapsresebrott eller äktenskapsresebrott mot barn samt för försök eller förberedelse till dataintrång som om det fullbordats inte skulle ha varit att anse som ringa, eller grovt dataintrång. _Lag (2026:950)_.
+**10 §** _/Upphör att gälla U:2027-01-01/_
+För försök, förberedelse eller stämpling till människorov, människohandel, grov människoexploatering, olaga frihetsberövande, äktenskapstvång eller barnäktenskapsbrott och för underlåtenhet att avslöja eller förhindra ett sådant brott döms det till ansvar enligt 23 kap. Detsamma gäller för försök, förberedelse eller stämpling till människoexploatering, grovt olaga tvång, grovt olaga hot, grovt hemfridsbrott eller grovt olaga intrång och för försök till äktenskapsresebrott eller äktenskapsresebrott mot barn samt för försök eller förberedelse till dataintrång som om det fullbordats inte skulle ha varit att anse som ringa, eller grovt dataintrång. _Lag (2026:950)_.
+
+**10 §** _/Träder i kraft I:2027-01-01/_
+För försök, förberedelse eller stämpling till människorov, människohandel, grov människoexploatering, olaga frihetsberövande, äktenskapstvång eller barnäktenskapsbrott och för underlåtenhet att avslöja eller förhindra ett sådant brott döms det till ansvar enligt 23 kap. Detsamma gäller för försök, förberedelse eller stämpling till människoexploatering, grovt olaga tvång, grovt olaga hot, grovt hemfridsbrott eller grovt olaga intrång, för försök till äktenskapsresebrott, äktenskapsresebrott mot barn eller olaga nyttjande av tjänst och för försök eller förberedelse till dataintrång som om det fullbordats inte skulle ha varit att anse som ringa, eller grovt dataintrång. _Lag (2026:1976)_.
 
 **11 §**   Hemfridsbrott, olaga intrång, kränkande fotografering eller förberedelse till sådant brott, olovlig identitetsanvändning, olaga integritetsintrång, ofredande som inte förövats på allmän plats, intrång i förvar, olovlig avlyssning som inte förövats på allmän plats eller förberedelse till sådant brott får åtalas av åklagare endast om målsäganden anger brottet till åtal eller om åtal är påkallat från allmän synpunkt. Detsamma gäller olaga tvång genom hot att åtala eller ange annan för brott eller att om annan lämna menligt meddelande samt försök eller förberedelse till sådant brott. _Lag (2022:661)_.
 
@@ -2640,15 +2647,13 @@ Om undanröjande av dagsböter som dömts ut som tilläggssanktion till ett vill
 
 I fråga om annat vite skall tillämpas vad i detta kapitel är föreskrivet om böter. _Lag (1991:240)_.
 
-/Rubriken upphör att gälla U:den dag som regeringen bestämmer
-
 ### 26 kap. Om fängelse
 
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
-### 26 kap. Om den tillämpliga straffskalan
+#### Om den tillämpliga straffskalan
 
-1 § /Rubriken upphör att gälla U:den dag som regeringen bestämmer/
+**1 §** _/Upphör att gälla U:den dag som regeringen bestämmer/_
 Fängelse döms ut på viss tid eller på livstid enligt vad som framgår av straffskalan för brottet eller annars är särskilt föreskrivet. Fängelse på viss tid får inte understiga en månad.
 
 När fängelse enligt 28 kap. 3 § döms ut i förening med skyddstillsyn gäller i fråga om tiden för fängelsestraffet vad som föreskrivs i den paragrafen.
