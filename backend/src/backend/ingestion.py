@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+from typing import Literal
 from pydantic import BaseModel
 
 
@@ -8,6 +9,7 @@ class BBalkenChunk(BaseModel):
     kapitel_nr: int
     kapitel_titel: str
     paragraf: str
+    status: Literal["aktiv", "inaktiv"]
     raw_text: str
     context_text: str
 
@@ -62,7 +64,7 @@ def clean_paragraph_tail(text: str) -> str:
 
 
 def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
-    """Läser brottsbalken.md och delar upp den i en chunk per paragraf (§)."""
+    """Läser brottsbalken.md och delar upp den i en chunk per paragraf (§) med aktiv/inaktiv-status."""
     raw_md = md_path.read_text(encoding="utf-8")
     cleaned_md = clean_markdown(raw_md)
 
@@ -82,18 +84,39 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
         # Splitta enbart på fetstilta paragrafer i början av rad ("**1 §**", "**4 a §**")
         paragraf_parts = re.split(r"(?m)^\*\*(\d+\s*[a-z]?\s*§)\*\*\s*", kapitel_body)
 
+        # Kolla om hela kapitlet är en framtida lydelse
+        kapitel_is_inactive = (
+            "träder i kraft" in kapitel_titel.lower()
+            or "träder i kraft" in paragraf_parts[0].lower()
+        )
+
         for j in range(1, len(paragraf_parts), 2):
             paragraf_nr = re.sub(r"\s+", " ", paragraf_parts[j]).strip()
             paragraf_text = clean_paragraph_tail(paragraf_parts[j + 1])
+
+            # Städa bort "/Rubriken upphör att gälla.../" i början av aktiva paragrafer (26 kap.)
+            paragraf_text = re.sub(r"^_?/Rubriken[^/\n]+/_?\s*", "", paragraf_text).strip()
 
             if not paragraf_text:
                 continue
 
             base_id = f"{kapitel_nr}_kap_{paragraf_nr.replace(' ', '_')}"
             seen_ids[base_id] = seen_ids.get(base_id, 0) + 1
+            is_duplicate = seen_ids[base_id] > 1
+
+            # Flagga som inaktiv om den är framtida, upphävd eller en dubblett (t.ex. nya 27 kap.)
+            lower_text = paragraf_text.lower()
+            is_inactive = (
+                kapitel_is_inactive
+                or is_duplicate
+                or "träder i kraft" in lower_text
+                or "har upphävts" in lower_text
+            )
+            status: Literal["aktiv", "inaktiv"] = "inaktiv" if is_inactive else "aktiv"
+
             chunk_id = (
                 base_id
-                if seen_ids[base_id] == 1
+                if not is_duplicate
                 else f"{base_id}_v{seen_ids[base_id]}"
             )
 
@@ -108,6 +131,7 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
                     kapitel_nr=kapitel_nr,
                     kapitel_titel=kapitel_titel,
                     paragraf=paragraf_nr,
+                    status=status,
                     raw_text=paragraf_text,
                     context_text=context_text,
                 )
@@ -120,5 +144,8 @@ if __name__ == "__main__":
     md_file = Path(__file__).parent / "brottsbalken.md"
     chunks = chunk_brottsbalken(md_file)
 
+    aktiva = sum(1 for c in chunks if c.status == "aktiv")
+    inaktiva = sum(1 for c in chunks if c.status == "inaktiv")
+
     print(f"Totalt antal chunks: {len(chunks)}")
-    print(f"Antal unika chunk_id: {len({c.chunk_id for c in chunks})}")
+    print(f"Aktiva: {aktiva} | Inaktiva: {inaktiva}")
