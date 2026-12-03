@@ -134,6 +134,9 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
 
     return chunks
 
+def sokbara_chunks(chunks: list[BBalkenChunk]) -> list[BBalkenChunk]:
+    """Bara paragrafer som gäller idag och har lagtext."""
+    return [c for c in chunks if c.status == "aktiv"]
 
 if __name__ == "__main__":
     md_file = Path(__file__).parent / "brottsbalken.md"

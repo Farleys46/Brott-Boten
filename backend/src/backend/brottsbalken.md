@@ -1,5 +1,9 @@
 Brottsbalk (1962:700) undefined [Till innehåll på sidan](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/#content)
 
+# Planerat tekniskt arbete på webbplatsen
+
+Torsdag förmiddag pågår ett planerat tekniskt arbete på riksdagen.se. Arbetet kan innebära vissa störningar.
+
 # Brottsbalk (1962:700)
 
 ## Svensk författningssamling
@@ -2690,6 +2694,7 @@ _Lag (2026:1318)_.
 
 **3 a §**   Har betecknats 26 kap. 2 a § genom _lag (2026:1318)_.
 
+
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
 #### Ovillkorligt och villkorligt fängelse
@@ -2725,6 +2730,7 @@ _Lag (2026:1654)_.
 4 d _/Träder i kraft I:den dag som regeringen bestämmer/_
 § Närmare bestämmelser om verkställighet av villkorligt fängelse finns i lagen (2026:1653) om verkställighet av villkorligt fängelse. _Lag (2026:1654)_.
 
+
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
 #### Omedelbar verkställighet av ovillkorligt fängelse
@@ -2739,6 +2745,7 @@ Första stycket ska dock inte gälla i fråga om ett fängelsestraff som har bö
 Om ett ovillkorligt fängelsestraff har börjat verkställas och hovrätten skärper fängelsestraffet, ska hovrättens dom eller beslut gälla omedelbart, om inte rätten beslutar något annat.
 
 Första stycket gäller dock inte om fängelsestraffet har börjat verkställas enligt lagen (2025:1053) om verkställighet av fängelsestraff med elektronisk övervakning. _Lag (2026:1654)_.
+
 
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
@@ -2758,7 +2765,9 @@ Villkorlig frigivning får inte ske från
 3\. fängelse som verkställs på grund av beslut om förverkande av villkorligt medgiven frihet enligt 19 § andra stycket eller
 34 kap. 5 §. _Lag (2025:1414)_.
 
-**6 §** _/Träder i kraft I:den dag som regeringen bestämmer/_ _/Upphör att gälla U:den dag som regeringen bestämmer/_
+**6 §** _/Träder i kraft I:den dag som regeringen bestämmer/_
+
+_/Upphör att gälla U:den dag som regeringen bestämmer/_
 
 När tre fjärdedelar av ett tidsbestämt fängelsestraff som uppgår till tre år eller mer har avtjänats ska den dömde friges villkorligt. Den som avtjänar ett fängelsestraff som är kortare än tre år ska friges villkorligt när två tredjedelar av fängelsestraffet har avtjänats.
 
@@ -2773,7 +2782,9 @@ Villkorlig frigivning får inte ske från
 3\. fängelse som verkställs på grund av beslut om förverkande av villkorligt medgiven frihet enligt 19 § andra stycket eller
 34 kap. 5 §. _Lag (2025:1415)_.
 
-**6 §** _/Träder i kraft I:den dag som regeringen bestämmer/_ _/Upphör att gälla U:den dag som regeringen bestämmer/_
+**6 §** _/Träder i kraft I:den dag som regeringen bestämmer/_
+
+_/Upphör att gälla U:den dag som regeringen bestämmer/_
 
 När tre fjärdedelar av ett tidsbestämt fängelsestraff har avtjänats ska den dömde friges villkorligt.
 
@@ -2855,6 +2866,7 @@ Som avtjänad tid räknas även tid under vilken straffet ska anses verkställt 
 
 **9 §**   Kriminalvården fattar beslut om uppskjuten villkorlig frigivning enligt 6 a och 7 §§. Sådana beslut gäller omedelbart om inte något annat beslutas. _Lag (2018:1253)_.
 
+
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
 #### Prövotid, övervakning och särskilda föreskrifter efter villkorlig frigivning
@@ -2934,6 +2946,7 @@ Om en överträdelse enligt första stycket är allvarlig och det kan antas att 
 Om det är tillräckligt får övervakningsnämnden i stället vidta en åtgärd enligt första stycket. _Lag (2019:464)_.
 
 **20 §**   Varning eller en sådan åtgärd som avses i 18 § första stycket får inte beslutas efter prövotidens utgång. Förverkande av villkorligt medgiven frihet får beslutas även efter prövotidens utgång om frågan innan dess har tagits upp av övervakningsnämnden. _Lag (2019:464)_.
+
 
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
@@ -3015,6 +3028,7 @@ _Lag (1987:761)_.
 Om den villkorliga domen undanröjs, ska rätten, när den nya påföljden bestäms, ta skälig hänsyn till böter som dömts ut enligt 2 § och till vad den dömde undergått till följd av föreskrift om samhällstjänst. I ett sådant fall får rätten döma till fängelse på kortare tid än som är föreskrivet för brottet. Har uppgift som avses i 2 a § andra stycket lämnats i domen ska rätten, om den dömer till fängelse, beakta detta när straffets längd bestäms. _Lag (2016:491)_.
 
 **7 §**   Om undanröjande av villkorlig dom och om vissa andra åtgärder, när den dömde finnes hava begått annat brott, stadgas i 34 kap.
+
 
 _/Kapitlet träder i kraft I:den dag som regeringen bestämmer/_
 
@@ -3156,6 +3170,7 @@ Ett omhändertagande får inte pågå längre än en vecka. Om det finns synnerl
 Ett omhändertagande får inte pågå efter prövotidens utgång.
 
 _Lag (2022:930)_.
+
 
 _/Kapitlet träder i kraft I:den dag som regeringen bestämmer/_
 
@@ -3337,6 +3352,7 @@ Straffet får förenas med fler än en tilläggssanktion, om det behövs för at
 1\. den tilltalade med anledning av brott som prövats i målet eller som påföljden avser har varit berövad friheten på sätt som enligt 2 § lagen (2018:1250) om tillgodoräknande av tid för frihetsberövande ska tillgodoräknas som verkställighet av påföljd, eller
 
 2\. det annars finns särskilda skäl mot att förena straffet med en tilläggssanktion eller för att välja en mindre ingripande sanktion. _Lag (2026:1654)_.
+
 
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
@@ -3594,7 +3610,9 @@ Den som har fyllt arton år när dom meddelas får dömas till ungdomsvård enda
 
 Ungdomsvård får dömas ut endast om socialtjänstens planerade åtgärder kan anses tillräckligt ingripande med hänsyn till brottslighetens straffvärde och art samt den unges tidigare brottslighet. _Lag (2026:1528)_.
 
-**1 §** _/Träder i kraft I:2027-01-01/_ _/Upphör att gälla U:2027-01-02/_
+**1 §** _/Träder i kraft I:2027-01-01/_
+
+_/Upphör att gälla U:2027-01-02/_
 
 Den som har begått brott innan han eller hon fyllt arton år får dömas till ungdomsvård om han eller hon har ett särskilt behov av vård eller annan åtgärd enligt socialtjänstlagen (2025:400) eller lagen (2026:1600) om omhändertagande för vård av barn och unga och sådan vård eller åtgärd kan beslutas för den unge. Vården och åtgärderna ska syfta till att motverka att den unge utvecklas ogynnsamt.
 
@@ -3618,7 +3636,9 @@ När påföljden bestäms till ungdomsvård gäller följande.
 
 2\. Om åtgärderna ska vidtas med stöd av lagen (1990:52) med särskilda bestämmelser om vård av unga, ska den vårdplan som upprättats av socialnämnden fogas till domen. _Lag (2026:1528)_.
 
-**1 a §** _/Träder i kraft I:2027-01-01/_ _/Upphör att gälla U:2027-01-02/_
+**1 a §** _/Träder i kraft I:2027-01-01/_
+
+_/Upphör att gälla U:2027-01-02/_
 
 När påföljden bestäms till ungdomsvård gäller följande.
 
@@ -3785,6 +3805,7 @@ Undergår den dömde fängelse på livstid får rätten endast besluta att den t
 
 För den som har dömts till säkerhetsförvaring finns särskilda bestämmelser i 9-11 §§. _Lag (2026:516)_.
 
+
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
 #### Grundläggande bestämmelser
@@ -3798,6 +3819,7 @@ Undergår den dömde fängelse på livstid får rätten endast besluta att den t
 
 För den som har dömts till säkerhetsförvaring finns särskilda bestämmelser i 9-11 §§. _Lag (2026:1654)_.
 
+
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
 #### Ny påföljd för ett nyupptäckt brott
@@ -3805,6 +3827,7 @@ _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 **2 §**   När rätten dömer till en ny påföljd för ett nyupptäckt brott ska den när påföljden bestäms iaktta att påföljderna tillsammans inte överstiger vad som skulle ha dömts ut för den samlade brottsligheten. Rätten får då döma till lindrigare straff än vad som är föreskrivet för brottet.
 
 _Lag (2016:491)_.
+
 
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
@@ -3820,6 +3843,7 @@ Rätten får besluta att en tidigare utdömd påföljd ska avse också tillkomma
 
 Är den tidigare påföljden en särskild ungdomspåföljd enligt
 32 kap. får rätten, om det finns särskilda skäl för det, även i andra fall besluta att den tidigare utdömda påföljden ska avse också den tillkommande brottsligheten. _Lag (2026:1654)_.
+
 
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
@@ -3859,6 +3883,7 @@ Om rätten med stöd av 4 a § upphäver ett beslut om att ett fängelsestraff s
 **4 c §** _/Träder i kraft I:den dag som regeringen bestämmer/_
 I 31 kap. finns särskilda bestämmelser om påföljder för brott som har begåtts under påverkan av en allvarlig psykisk störning. _Lag (2026:1654)_.
 
+
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
 #### Förverkande av villkorligt medgiven frihet
@@ -3880,6 +3905,7 @@ Om rätten inte beslutar om förverkande enligt första stycket, får den beslut
 En åtgärd enligt fjärde stycket får beslutas endast före prövotidens utgång och inte i något fall om påföljden bestäms till säkerhetsförvaring. Förverkande får beslutas endast om frågan tas upp i ett mål där den frigivne häktats eller fått del av åtal inom ett år från prövotidens utgång.
 
 _Lag (2026:253)_.
+
 
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
@@ -3907,6 +3933,7 @@ Det som föreskrivs i första stycket ska även gälla då fråga uppkommer om a
 (2025:520) om internationell verkställighet i brottmål, men det finns hinder mot verkställighet enligt den andra statens lagstiftning i fråga om något eller några av brotten.
 
 _Lag (2026:253)_.
+
 
 _/Rubriken träder i kraft I:den dag som regeringen bestämmer/_
 
