@@ -3,8 +3,8 @@ from pathlib import Path
 from pydantic_ai import Agent
 
 from ingestion import chunk_brottsbalken, sokbara_chunks
-from model import nvidia_model
-from retrieval import sok
+from backend.model import nvidia_model
+from backend.retrieval import sok
 
 MD_PATH = Path("brottsbalken.md")
 SOKBARA = sokbara_chunks(chunk_brottsbalken(MD_PATH))
