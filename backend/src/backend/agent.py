@@ -1,13 +1,8 @@
-from pathlib import Path
-
 from pydantic_ai import Agent
 
-from ingestion import chunk_brottsbalken, sokbara_chunks
-from model import nvidia_model
-from retrieval import sok
-
-MD_PATH = Path("brottsbalken.md")
-SOKBARA = sokbara_chunks(chunk_brottsbalken(MD_PATH))
+from backend.data_models import BBalkenChunk, RagResponse
+from backend.model import nvidia_model
+from backend.retrieval import vektor_sok
 
 agent = Agent(
     nvidia_model(),
@@ -21,12 +16,12 @@ agent = Agent(
 )
 
 
-def bygg_underlag(traffar) -> str:
+def bygg_underlag(traffar: list[BBalkenChunk]) -> str:
     return "\n\n".join(c.context_text for c in traffar)
 
 
-async def svara(fraga: str) -> dict:
-    traffar = sok(fraga, SOKBARA)
+async def svara(fraga: str, sok=vektor_sok) -> dict:
+    traffar = sok(fraga)
     prompt = f"Utdrag:\n{bygg_underlag(traffar)}\n\nFråga: {fraga}"
     resultat = await agent.run(prompt)
-    return {"svar": resultat.output, "kallor": [c.chunk_id for c in traffar]}
+    return RagResponse(answer=resultat.output, sources=[c.chunk_id for c in traffar])
