@@ -1,17 +1,12 @@
 import re
+import time
 from pathlib import Path
 from typing import Literal
-from pydantic import BaseModel
 
+import lancedb
 
-class BBalkenChunk(BaseModel):
-    chunk_id: str
-    kapitel_nr: int
-    kapitel_titel: str
-    paragraf: str
-    status: Literal["aktiv", "inaktiv"]
-    raw_text: str
-    context_text: str
+from backend.constants import MD_PATH, TABLE_NAME, VECTOR_DATABASE_PATH
+from backend.data_models import BBalkenChunk, Paragraf
 
 
 def clean_markdown(text: str) -> str:
@@ -21,12 +16,12 @@ def clean_markdown(text: str) -> str:
     # Hoppa över metadata och innehållsförteckning fram till första kapitlets brödtext
     start_match = re.search(r"(?m)^###\s+1\s*kap\.", text)
     if start_match:
-        text = text[start_match.start():]
+        text = text[start_match.start() :]
 
     # Klipp bort övergångsbestämmelser i slutet av dokumentet
     end_match = re.search(r"(?m)^###\s+Övergångsbestämmelser", text)
     if end_match:
-        text = text[:end_match.start()]
+        text = text[: end_match.start()]
 
     # Normalisera 26 kap. 4 c § och 4 d § där "§" hamnat på raden under
     text = re.sub(
@@ -53,9 +48,8 @@ def clean_paragraph_tail(text: str) -> str:
     lines = text.splitlines()
     while lines:
         last = lines[-1].strip()
-        if (
-            not last
-            or last.startswith(("####", "##", "/Kapitlet", "_/Kapitlet", "/Rubriken", "_/Rubriken"))
+        if not last or last.startswith(
+            ("####", "##", "/Kapitlet", "_/Kapitlet", "/Rubriken", "_/Rubriken")
         ):
             lines.pop()
         else:
@@ -84,14 +78,14 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
         # Splitta enbart på fetstilta paragrafer i början av rad ("**1 §**", "**4 a §**")
         paragraf_parts = re.split(r"(?m)^\*\*(\d+\s*[a-z]?\s*§)\*\*\s*", kapitel_body)
 
-
-
         for j in range(1, len(paragraf_parts), 2):
             paragraf_nr = re.sub(r"\s+", " ", paragraf_parts[j]).strip()
             paragraf_text = clean_paragraph_tail(paragraf_parts[j + 1])
 
             # Städa bort "/Rubriken upphör att gälla.../" i början av aktiva paragrafer (26 kap.)
-            paragraf_text = re.sub(r"^_?/Rubriken[^/\n]+/_?\s*", "", paragraf_text).strip()
+            paragraf_text = re.sub(
+                r"^_?/Rubriken[^/\n]+/_?\s*", "", paragraf_text
+            ).strip()
 
             if not paragraf_text:
                 continue
@@ -110,9 +104,7 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
             status: Literal["aktiv", "inaktiv"] = "inaktiv" if is_inactive else "aktiv"
 
             chunk_id = (
-                base_id
-                if not is_duplicate
-                else f"{base_id}_v{seen_ids[base_id]}"
+                base_id if not is_duplicate else f"{base_id}_v{seen_ids[base_id]}"
             )
 
             context_text = (
@@ -134,16 +126,38 @@ def chunk_brottsbalken(md_path: Path) -> list[BBalkenChunk]:
 
     return chunks
 
+
 def sokbara_chunks(chunks: list[BBalkenChunk]) -> list[BBalkenChunk]:
     """Bara paragrafer som gäller idag och har lagtext."""
     return [c for c in chunks if c.status == "aktiv"]
 
+
+# ______ LanceDB ______
+
+
+BATCH_SIZE = 96  # Cohere embeddar max 96 texter per anrop
+
+
+def setup_vector_db(path: Path):
+    path.mkdir(exist_ok=True)
+    db = lancedb.connect(uri=path)
+    # overwrite -> skriptet körs om dubbleter=0
+    return db.create_table(TABLE_NAME, schema=Paragraf, mode="overwrite")
+
+
+def ingest(table, chunks: list[BBalkenChunk]) -> None:
+    rows = [c.model_dump() for c in chunks]
+    for i in range(0, len(rows), BATCH_SIZE):
+        table.add(rows[i : i + BATCH_SIZE])
+        print(f"{min(i + BATCH_SIZE, len(rows))}/{len(rows)} inlagda")
+        time.sleep(1)
+
+
 if __name__ == "__main__":
-    md_file = Path(__file__).parent / "brottsbalken.md"
-    chunks = chunk_brottsbalken(md_file)
+    chunks = chunk_brottsbalken(MD_PATH)
+    aktiva = sum(c.status == "aktiv" for c in chunks)
+    print(f"{len(chunks)} chunks, varav {aktiva} aktiva")
 
-    aktiva = sum(1 for c in chunks if c.status == "aktiv")
-    inaktiva = sum(1 for c in chunks if c.status == "inaktiv")
-
-    print(f"Totalt antal chunks: {len(chunks)}")
-    print(f"Aktiva: {aktiva} | Inaktiva: {inaktiva}")
+    table = setup_vector_db(VECTOR_DATABASE_PATH)
+    ingest(table, chunks)
+    print(f"Klar! {table.count_rows()} rader i {VECTOR_DATABASE_PATH / TABLE_NAME}")
