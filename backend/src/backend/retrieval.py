@@ -76,15 +76,3 @@ def sok(fraga: str, chunks: list[BBalkenChunk], antal: int = 5) -> list[BBalkenC
 def aktiva_chunks() -> list[BBalkenChunk]:
     rader = get_table().search().where(AKTIV).limit(None).to_list()
     return [till_chunk(r) for r in rader]
-
-
-def keyword_sok(fraga: str, antal: int = 5) -> list[BBalkenChunk]:
-    """Returnerar de chunks som delar flest ord med frågan."""
-    fraga_ord = tokenisera(fraga)
-    poang = {
-        c.chunk_id: len(fraga_ord & tokenisera(c.context_text)) for c in aktiva_chunks()
-    }
-    traffar = sorted(aktiva_chunks(), key=lambda c: poang[c.chunk_id], reverse=True)[
-        :antal
-    ]
-    return [c for c in traffar if poang[c.chunk_id] > 0]
