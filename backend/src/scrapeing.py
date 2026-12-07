@@ -1,5 +1,4 @@
 from dotenv import load_dotenv
-import json
 from firecrawl import Firecrawl
 
 load_dotenv()
