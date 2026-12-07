@@ -18,17 +18,19 @@ app = FastAPI(
 
 logfire.instrument_fastapi(app)
 
+
 class ChatRequest(BaseModel):
-    # Kontrollera att frågan är minst 2 tecken lång. 
+    # Kontrollera att frågan är minst 2 tecken lång.
     question: str = Field(..., min_length=2, description="Fråga om BrottsBalken")
-    
+
 
 # Health check för APIet
 @app.get("/health")
 def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
-# Endpoint för frågorna, kör rag agenten och returnerar svaret och källan. 
+
+# Endpoint för frågorna, kör rag agenten och returnerar svaret och källan.
 @app.post("/chat", response_model=RagResponse)
 async def chat(request: ChatRequest) -> RagResponse:
     """Kör RAG-agenten och returnerar svar och källor."""
