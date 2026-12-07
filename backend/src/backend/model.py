@@ -1,7 +1,8 @@
+import os
+
+from dotenv import load_dotenv
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
-import os
-from dotenv import load_dotenv
 
 load_dotenv()
 
