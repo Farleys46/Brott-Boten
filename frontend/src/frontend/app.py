@@ -1,6 +1,7 @@
 import streamlit as st
 import requests
 import os
+import random
 from pathlib import Path
 
 from frontend.formatting import formatera_kalla
@@ -47,7 +48,7 @@ for msg in st.session_state.messages:
 
 # INputen från användaren
 
-prompt = st.chat_input("Fråga Brott-Boten om BrottsBalken")
+prompt = st.chat_input("Fråga om BrottsBalken")
 prompt = prompt or st.session_state.pop("vald_fraga", None)
 
 if prompt:
@@ -81,19 +82,42 @@ if prompt:
 
 
 # Exempelfrågor när chatten är tom
+ANTAL_EXEMPEL = 5
 EXEMPELFRAGOR = [
     "Vad är straffet för stöld?",
     "Vad är skillnaden mellan mord och dråp?",
     "När blir man straffmyndig?",
     "Vad räknas som olaga hot?",
+    "Vad är skillnaden mellan stöld och snatteri?",
+    "Vad är straffet för misshandel?",
+    "Vad räknas som rån?",
+    "Vad är bedrägeri?",
+    "Vad innebär ofredande?",
+    "Vad räknas som förtal?",
+    "Vad är häleri?",
+    "Vad räknas som skadegörelse?",
+    "Vad är utpressning?",
+    "Vad innebär olaga intrång?",
+    "Vad är förskingring?",
+    "Vad räknas som mened?",
+    "Vad innebär nödvärn?",
+    "När preskriberas ett brott?",
+    "Vad är skillnaden mellan villkorlig dom och skyddstillsyn?",
+    "Vad räknas som sexuellt ofredande?",
 ]
+
+if "exempelfragor" not in st.session_state:
+    st.session_state.exempelfragor = random.sample(EXEMPELFRAGOR, ANTAL_EXEMPEL)
 
 if not st.session_state.messages:
     st.write("**Prova att fråga:**")
-    for exempel in EXEMPELFRAGOR:
+    for exempel in st.session_state.exempelfragor:
         if st.button(exempel):
             st.session_state.vald_fraga = exempel
             st.rerun()
 elif st.button("Rensa chatten"):
     st.session_state.messages = []
+    tidigare = st.session_state.exempelfragor
+    nya = [fraga for fraga in EXEMPELFRAGOR if fraga not in tidigare]
+    st.session_state.exempelfragor = random.sample(nya, ANTAL_EXEMPEL)
     st.rerun()
