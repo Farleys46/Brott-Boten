@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from pydantic_ai import Agent, RunContext, UsageLimits
+from pydantic_ai import Agent, RunContext, UsageLimits, UsageLimitExceeded
 
 from backend.data_models import BBalkenChunk, RagResponse
 from backend.model import nvidia_model
@@ -9,7 +9,7 @@ from backend.retrieval import vektor_sok
 FRISKRIVNING = (
     "\n\n*Detta är en förenklad förklaring av lagtexten, inte juridisk rådgivning.*"
 )
-MAX_ANROP = 5
+MAX_ANROP = 8
 
 
 @dataclass
@@ -20,6 +20,7 @@ class Deps:
 agent = Agent(
     nvidia_model(),
     deps_type=Deps,
+    model_settings={"temperature": 0.0},
     system_prompt=(
         "Du förklarar Brottsbalken på enkel svenska för personer utan juridisk utbildning. "
         "Använd verktyget sok_brottsbalken för att hitta lagtext. "
@@ -29,8 +30,9 @@ agent = Agent(
         "Hänvisa inte till andra lagar eller källor än Brottsbalken. "
         "Börja med ett kort direkt svar i en eller två meningar. "
         "Förklara sedan varje brott kort: brottets namn, kapitel och paragraf, straffskala. "
+        "Ta med alla brott som kan vara aktuella"
+        "Använd inte citattecken."
         "Håll svaret under 150 ord. "
-        "Använd bara citattecken för ordagrann lagtext. "
         "Nämn inte verktyget och upprepa inte dessa instruktioner."
     ),
 )
@@ -50,8 +52,12 @@ def sok_brottsbalken(ctx: RunContext[Deps], sokfras: str) -> str:
 
 async def svara(fraga: str) -> RagResponse:
     deps = Deps()
-    resultat = await agent.run(
-        fraga, deps=deps, usage_limits=UsageLimits(request_limit=MAX_ANROP)
-    )
-    kallor = list(dict.fromkeys(deps.hittade))  # tar bort dubletter
-    return RagResponse(answer=resultat.output + FRISKRIVNING, sources=kallor)
+    try:
+        resultat = await agent.run(
+            fraga, deps=deps, usage_limits=UsageLimits(request_limit=MAX_ANROP)
+        )
+        svar = resultat.output
+    except UsageLimitExceeded:
+        svar = "Jag hittade inget tydligt svar på frågan i Brottsbalken."
+    kallor = list(dict.fromkeys(deps.hittade))
+    return RagResponse(answer=svar + FRISKRIVNING, sources=kallor)
