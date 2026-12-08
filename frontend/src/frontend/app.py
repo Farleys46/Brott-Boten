@@ -4,15 +4,28 @@ import os
 import random
 from pathlib import Path
 
-from frontend.formatting import formatera_kalla
-
+from frontend.formatting import RIKSDAGEN, formatera_kalla, lank_till_paragraf
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000") # Default att fallback to om API_URL inte finns.
 LOGO = Path(__file__).parent / "assets" / "logo.svg"
 USER_AVATAR = Path(__file__).parent / "assets" / "user.svg"
 
 
 # ===STREAMLIT===
-st.set_page_config(page_title="Brott-Boten", page_icon=str(LOGO))
+st.set_page_config(page_title="Brott-Boten", page_icon=str(LOGO), layout="wide")
+st.markdown(
+    """
+    <style>
+    :root {
+        --innehall-bredd: 100rem;
+    }
+    [data-testid="stMainBlockContainer"],
+    [data-testid="stBottomBlockContainer"] {
+        max-width: var(--innehall-bredd);
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 st.logo(str(LOGO), size="large")
 st.title("Brott-Boten")
 st.caption("Ställ frågor om lagar kring brott och straff i Sverige.")
@@ -29,7 +42,17 @@ with st.sidebar:
     except requests.exceptions.RequestException:
         api_ok = False
     st.divider()
-    st.caption("🟢 API är igång" if api_ok else "🔴 Får ingen kontakt med API")
+    st.caption("API är igång" if api_ok else "Får ingen kontakt med API")
+
+
+def visa_kallor(sources: list[str], source_texts: dict[str, str]) -> None:
+    with st.expander("Källor (BrottsBalken)"):
+        for kalla in sources:
+            st.markdown(f"**[{formatera_kalla(kalla)}]({lank_till_paragraf(kalla)})**")
+            if kalla in source_texts:
+                st.caption(source_texts[kalla])
+        st.divider()
+        st.caption(f"Lagtext från [Brottsbalken (1962:700), Sveriges riksdag]({RIKSDAGEN})")
 
 
 # Chat historik
@@ -42,8 +65,7 @@ for msg in st.session_state.messages:
     with st.chat_message(msg["role"], avatar=avatar):
         st.markdown(msg["content"])
         if msg.get("sources"):
-            with st.expander("Källor (BrottsBalken)"):
-                st.write(", ".join(formatera_kalla(k) for k in msg["sources"]))
+            visa_kallor(msg["sources"], msg.get("source_texts", {}))
 
 
 # INputen från användaren
@@ -68,14 +90,19 @@ if prompt:
                 data = response.json()
                 answer = data["answer"]
                 sources = data.get("sources", [])
-                
+                source_texts = data.get("source_texts", {})
+
                 st.markdown(answer)
                 if sources:
-                    with st.expander("Källor (BrottsBalken)"):
-                        st.write(", ".join(formatera_kalla(k) for k in sources))
-                        
+                    visa_kallor(sources, source_texts)
+
                 st.session_state.messages.append(
-                    {"role": "assistant", "content": answer, "sources": sources}
+                    {
+                        "role": "assistant",
+                        "content": answer,
+                        "sources": sources,
+                        "source_texts": source_texts,
+                    }
                 )
             except requests.exceptions.RequestException as e:
                 st.error(f"Fel vid API anropet {e}")
