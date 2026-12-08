@@ -2,6 +2,8 @@ import streamlit as st
 import requests
 import os
 
+from frontend.formatting import formatera_kalla
+
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000") # Default att fallback to om API_URL inte finns.
 
 
@@ -9,6 +11,26 @@ API_URL = os.getenv("API_URL", "http://127.0.0.1:8000") # Default att fallback t
 st.set_page_config(page_title="Brott-Boten")
 st.title("Brott-Boten")
 st.caption("Ställ frågor om lagar kring brott och straff i Sverige.")
+
+
+# Sidopanel
+with st.sidebar:
+    st.header("Om Brott-Boten")
+    st.write("Söker i Brottsbalken och förklarar paragraferna på Svenska.")
+    st.warning("Brott-Boten ger inte juridisk rådgivning.")
+
+    try:
+        api_ok = requests.get(f"{API_URL}/health", timeout=3).ok
+    except requests.exceptions.RequestException:
+        api_ok = False
+    if api_ok:
+        st.success("API är igång")
+    else:
+        st.error("Får ingen kontakt med API")
+
+    if st.button("Rensa chatten"):
+        st.session_state.messages = []
+        st.rerun()
 
 
 # Chat historik
@@ -21,12 +43,15 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
         if msg.get("sources"):
             with st.expander("Källor (BrottsBalken)"):
-                st.write(", ".join(msg["sources"]))
+                st.write(", ".join(formatera_kalla(k) for k in msg["sources"]))
 
 
 # INputen från användaren
 
-if prompt := st.chat_input("Fråga Brott-Boten om BrottsBalken"):
+prompt = st.chat_input("Fråga Brott-Boten om BrottsBalken")
+prompt = prompt or st.session_state.pop("vald_fraga", None)
+
+if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
@@ -47,10 +72,26 @@ if prompt := st.chat_input("Fråga Brott-Boten om BrottsBalken"):
                 st.markdown(answer)
                 if sources:
                     with st.expander("Källor (BrottsBalken)"):
-                        st.write(", ".join(sources))
+                        st.write(", ".join(formatera_kalla(k) for k in sources))
                         
                 st.session_state.messages.append(
                     {"role": "assistant", "content": answer, "sources": sources}
                 )
             except requests.exceptions.RequestException as e:
                 st.error(f"Fel vid API anropet {e}")
+
+
+# Exempelfrågor när chatten är tom
+EXEMPELFRAGOR = [
+    "Vad är straffet för stöld?",
+    "Vad är skillnaden mellan mord och dråp?",
+    "När blir man straffmyndig?",
+    "Vad räknas som olaga hot?",
+]
+
+if not st.session_state.messages:
+    st.write("**Prova att fråga:**")
+    for exempel in EXEMPELFRAGOR:
+        if st.button(exempel):
+            st.session_state.vald_fraga = exempel
+            st.rerun()
