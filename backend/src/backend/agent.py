@@ -24,4 +24,8 @@ async def svara(fraga: str, sok=vektor_sok) -> dict:
     traffar = sok(fraga)
     prompt = f"Utdrag:\n{bygg_underlag(traffar)}\n\nFråga: {fraga}"
     resultat = await agent.run(prompt)
-    return RagResponse(answer=resultat.output, sources=[c.chunk_id for c in traffar])
+    return RagResponse(
+        answer=resultat.output,
+        sources=[c.chunk_id for c in traffar],
+        source_texts={c.chunk_id: c.raw_text for c in traffar},
+    )
