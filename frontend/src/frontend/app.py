@@ -19,18 +19,16 @@ with st.sidebar:
     st.write("Söker i Brottsbalken och förklarar paragraferna på Svenska.")
     st.warning("Brott-Boten ger inte juridisk rådgivning.")
 
+    if st.button("Rensa chatten"):
+        st.session_state.messages = []
+        st.rerun()
+
     try:
         api_ok = requests.get(f"{API_URL}/health", timeout=3).ok
     except requests.exceptions.RequestException:
         api_ok = False
-    if api_ok:
-        st.success("API är igång")
-    else:
-        st.error("Får ingen kontakt med API")
-
-    if st.button("Rensa chatten"):
-        st.session_state.messages = []
-        st.rerun()
+    st.divider()
+    st.caption("🟢 API är igång" if api_ok else "🔴 Får ingen kontakt med API")
 
 
 # Chat historik
