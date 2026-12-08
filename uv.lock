@@ -922,11 +922,15 @@ name = "frontend"
 version = "0.1.0"
 source = { editable = "frontend" }
 dependencies = [
+    { name = "requests" },
     { name = "streamlit" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "streamlit" }]
+requires-dist = [
+    { name = "requests" },
+    { name = "streamlit" },
+]
 
 [[package]]
 name = "frozenlist"

@@ -41,3 +41,6 @@ class RagResponse(BaseModel):
         description="svar på enkel svenska, baserat på hämtade paragrafer"
     )
     sources: list[str] = Field(description="chunk_id för paragraferna som användes")
+    source_texts: dict[str, str] = Field(
+        default_factory=dict, description="lagtexten för varje chunk_id i sources"
+    )
