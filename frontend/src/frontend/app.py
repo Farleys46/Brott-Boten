@@ -1,14 +1,18 @@
 import streamlit as st
 import requests
 import os
+from pathlib import Path
 
 from frontend.formatting import formatera_kalla
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000") # Default att fallback to om API_URL inte finns.
+LOGO = Path(__file__).parent / "assets" / "logo.svg"
+USER_AVATAR = Path(__file__).parent / "assets" / "user.svg"
 
 
 # ===STREAMLIT===
-st.set_page_config(page_title="Brott-Boten")
+st.set_page_config(page_title="Brott-Boten", page_icon=str(LOGO))
+st.logo(str(LOGO), size="large")
 st.title("Brott-Boten")
 st.caption("Ställ frågor om lagar kring brott och straff i Sverige.")
 
@@ -18,10 +22,6 @@ with st.sidebar:
     st.header("Om Brott-Boten")
     st.write("Söker i Brottsbalken och förklarar paragraferna på Svenska.")
     st.warning("Brott-Boten ger inte juridisk rådgivning.")
-
-    if st.button("Rensa chatten"):
-        st.session_state.messages = []
-        st.rerun()
 
     try:
         api_ok = requests.get(f"{API_URL}/health", timeout=3).ok
@@ -37,7 +37,8 @@ if "messages" not in st.session_state:
 
 # Visa tidigare meddelanden i chatten
 for msg in st.session_state.messages:
-    with st.chat_message(msg["role"]):
+    avatar = str(LOGO) if msg["role"] == "assistant" else str(USER_AVATAR)
+    with st.chat_message(msg["role"], avatar=avatar):
         st.markdown(msg["content"])
         if msg.get("sources"):
             with st.expander("Källor (BrottsBalken)"):
@@ -51,10 +52,10 @@ prompt = prompt or st.session_state.pop("vald_fraga", None)
 
 if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=str(USER_AVATAR)):
         st.markdown(prompt)
 
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=str(LOGO)):
         with st.spinner("Söker i Brottsbalken..."):
             try:
                 response = requests.post(
@@ -93,3 +94,6 @@ if not st.session_state.messages:
         if st.button(exempel):
             st.session_state.vald_fraga = exempel
             st.rerun()
+elif st.button("Rensa chatten"):
+    st.session_state.messages = []
+    st.rerun()
