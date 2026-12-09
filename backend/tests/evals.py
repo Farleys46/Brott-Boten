@@ -2,12 +2,12 @@ import asyncio
 
 import httpx
 import logfire
+from pydantic_evals import Case, Dataset
 
 from backend.data_models import RagResponse
 from backend.model import nvidia_model
 
-
-# skickar resultatet av loggarna till Logfire 
+# skickar resultatet av loggarna till Logfire
 logfire.configure(send_to_logfire="if-token-present")
 
 model = nvidia_model()  # vår kära domare
@@ -22,11 +22,20 @@ async def fraga_brottboten(fraga: str) -> RagResponse:
         return RagResponse.model_validate(response.json())
 
 
+# chunk_id
+dataset = Dataset(
+    name="brottboten_eval",
+    cases=[
+        Case(name="stold",inputs="Vad är straffet för stöld?",expected_output="8_kap_1_§"),
+        Case(name="mord_dråp",inputs="Vad är skillnaden mellan mord och dråp?",expected_output="3_kap_1_§"),
+        Case(name="straffmyndig",inputs="När blir man straffmyndig?",expected_output="1_kap_2_§"),
+        Case(name="olaga_hot",inputs="Vad räknas som olaga hot?",expected_output="4_kap_5_§"),
+    ],
+)
+
+
 if __name__ == "__main__":
-    svar = asyncio.run(fraga_brottboten("Vad är straffet för stöld?"))
-    print(svar.answer)
-    print(svar.sources)
+    report = asyncio.run(dataset.evaluate(fraga_brottboten))
+    report.print() 
 
-
-
-    # har utgått ifrån https://github.com/kokchun/ragbit/blob/main/tests/evals.py
+# har utgått ifrån https://github.com/kokchun/ragbit/blob/main/tests/evals.py
