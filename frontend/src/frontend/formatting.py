@@ -1,6 +1,5 @@
 import re
 
-
 # LÄNK TILL BROTTSBALKEN
 RIKSDAGEN = (
     "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/"
