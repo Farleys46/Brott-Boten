@@ -225,3 +225,8 @@ __marimo__/
 
 #pycharm
 .idea/
+
+
+# LanceDB vector database
+knowledge_base/
+*.lance
