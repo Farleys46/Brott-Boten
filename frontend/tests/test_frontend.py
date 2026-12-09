@@ -1,6 +1,7 @@
 import pytest
 from frontend.formatting import RIKSDAGEN, formatera_kalla, lank_till_paragraf
 
+
 @pytest.mark.parametrize(
     ("chunk_id", "forvantat"),
     [
@@ -12,6 +13,7 @@ from frontend.formatting import RIKSDAGEN, formatera_kalla, lank_till_paragraf
 )
 def test_formatera_kalla(chunk_id, forvantat):
     assert formatera_kalla(chunk_id) == forvantat
+
 
 @pytest.mark.parametrize(
     ("chunk_id", "forvantat"),
