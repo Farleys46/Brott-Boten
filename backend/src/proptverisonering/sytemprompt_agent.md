@@ -210,6 +210,36 @@ av frågan. Straffskalan för den paragrafen bör kontrolleras mot lagtexten, oc
 "våld eller hot mot tjänsteman".
 - Små språkfel förekommer fortfarande, t.ex. "ringt brott" (ska vara "ringa brott") och
 "tiger sanningen" (ska vara "förtiger sanningen").
+- Modellen kan i enstaka körningar blanda ihop närliggande paragrafer (upptäckt i v4.1, se där).
+
+---
+
+## v4.1 – Lagtext i svaret
+_(Commit 140f512)_
+
+**Ändringar**
+- Svaret (`RagResponse`) innehåller nu `source_texts`: lagtexten för varje paragraf i `sources`.
+- `Deps.hittade` är en dict (`chunk_id` → lagtext) i stället för en lista. Den tar bort dubbletter
+av sig själv och behåller ordningen.
+- Ingen ändring i prompten eller agentens beteende.
+
+**Varför:** frontend kan visa paragraftexten för varje källa, och svaren kan kontrolleras mot den
+exakta lagtexten som agenten fick.
+
+**Det här upptäcktes med `source_texts` (gäller även v4.0, eftersom agenten är oförändrad)**
+- **Citaten i v3 var inte ordagranna.** Lagtexten använder äldre språk, t.ex. "tager" och "dömes"
+i 8 kap. 1 §, medan modellens "citat" var skrivna på modern svenska. Det bekräftar att det var
+rätt att förbjuda citat i v4.
+- **Modellen kan blanda ihop närliggande paragrafer.** I en körning fick fordringsbedrägeri
+(9 kap. 3 a §) straffskalan för grovt bedrägeri (9 kap. 3 §), och svaret kallade det
+"grovt fordringsbedrägeri". Varje del fanns i underlaget, men kombinationen var fel.
+- **Temperatur 0 ger inte helt identiska svar.** Bedrägerisvaret skilde sig mellan två körningar
+med samma inställningar.
+
+
+**Kvarstår**
+- Felet med blandade paragrafer kan bara upptäckas genom att jämföra svaret med lagtexten.
+
 
 ---
 
@@ -222,3 +252,4 @@ av frågan. Straffskalan för den paragrafen bör kontrolleras mot lagtexten, oc
 | v3.0 | + regler för form | 10/10 | Korta svar, fast friskrivning | Krasch vid gränsen 5, citat inte ordagranna |
 | v3.1 | + motstridiga regler | – | Dråp med | Citat, "månsd", varierande svar |
 | v4.0 | + temperatur 0, nödbroms 8 | 10/10 | Stabila svar, rattfylleri korrekt | Små språkfel |
+| v4.1 | Oförändrad | 10/10 | Lagtext i svaret, möjliggör faktakontroll | Modellen kan blanda ihop närliggande paragrafer |
