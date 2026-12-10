@@ -64,7 +64,7 @@ dataset = Dataset(
             model=model,
             include_input=True,
         ),
-        MaxDuration(30),
+        MaxDuration(50),
     ],
 )
 
