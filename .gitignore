@@ -230,3 +230,5 @@ __marimo__/
 # LanceDB vector database
 knowledge_base/
 *.lance
+
+.vscode

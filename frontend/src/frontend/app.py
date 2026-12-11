@@ -1,16 +1,23 @@
 import html
-import re
-import streamlit as st
-import requests
 import os
 import random
+import re
 from pathlib import Path
 
+import requests
+import streamlit as st
 
 from frontend.formatting import RIKSDAGEN, formatera_kalla, lank_till_paragraf
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000") # Default att fallback to om API_URL inte finns.
-LOGO = Path(__file__).parent / "assets" / "logo.svg" # Logotypen för Brott-Boten skapades med hjälp av LLM
-USER_AVATAR = Path(__file__).parent / "assets" / "user.svg" # User avatar skapades också med hjälp av LLM
+
+API_URL = os.getenv(
+    "API_URL", "http://127.0.0.1:8000"
+)  # Default att fallback to om API_URL inte finns.
+LOGO = (
+    Path(__file__).parent / "assets" / "logo.svg"
+)  # Logotypen för Brott-Boten skapades med hjälp av LLM
+USER_AVATAR = (
+    Path(__file__).parent / "assets" / "user.svg"
+)  # User avatar skapades också med hjälp av LLM
 
 
 # ===STREAMLIT===
@@ -82,7 +89,9 @@ with st.sidebar:
 # Lägger "Lag (år:nummer)." i slutet av lagtexten i ett eget block och tar bort understrecken runt den
 def lagtext_med_hanvisning(text: str) -> str:
     text = html.escape(text)  # så att lagtexten visas som text och inte tolkas som HTML
-    return re.sub(r"\s*_?(Lag \(\d{4}:\d+\))_?\.\s*$", r'<em class="lagref">\1.</em>', text)
+    return re.sub(
+        r"\s*_?(Lag \(\d{4}:\d+\))_?\.\s*$", r'<em class="lagref">\1.</em>', text
+    )
 
 
 def visa_kallor(sources: list[str], source_texts: dict[str, str]) -> None:
@@ -101,7 +110,9 @@ def visa_kallor(sources: list[str], source_texts: dict[str, str]) -> None:
             else:  # gamla svar utan lagtext
                 st.markdown(f"**[{namn}]({lank})**")
         st.divider()
-        st.caption(f"Lagtext från [Brottsbalken (1962:700), Sveriges riksdag]({RIKSDAGEN})")
+        st.caption(
+            f"Lagtext från [Brottsbalken (1962:700), Sveriges riksdag]({RIKSDAGEN})"
+        )
 
 
 # Chat historik
@@ -126,34 +137,36 @@ if prompt:
     with st.chat_message("user", avatar=str(USER_AVATAR)):
         st.markdown(prompt)
 
-    with st.chat_message("assistant", avatar=str(LOGO)):
-        with st.spinner("Söker i Brottsbalken..."):
-            try:
-                response = requests.post(
-                    f"{API_URL}/chat",
-                    json={"question": prompt},
-                    timeout=60,
-                )
-                response.raise_for_status()
-                data = response.json()
-                answer = data["answer"]
-                sources = data.get("sources", [])
-                source_texts = data.get("source_texts", {})
+    with (
+        st.chat_message("assistant", avatar=str(LOGO)),
+        st.spinner("Söker i Brottsbalken..."),
+    ):
+        try:
+            response = requests.post(
+                f"{API_URL}/chat",
+                json={"question": prompt},
+                timeout=60,
+            )
+            response.raise_for_status()
+            data = response.json()
+            answer = data["answer"]
+            sources = data.get("sources", [])
+            source_texts = data.get("source_texts", {})
 
-                st.markdown(answer)
-                if sources:
-                    visa_kallor(sources, source_texts)
+            st.markdown(answer)
+            if sources:
+                visa_kallor(sources, source_texts)
 
-                st.session_state.messages.append(
-                    {
-                        "role": "assistant",
-                        "content": answer,
-                        "sources": sources,
-                        "source_texts": source_texts,
-                    }
-                )
-            except requests.exceptions.RequestException as e:
-                st.error(f"Fel vid API anropet {e}")
+            st.session_state.messages.append(
+                {
+                    "role": "assistant",
+                    "content": answer,
+                    "sources": sources,
+                    "source_texts": source_texts,
+                }
+            )
+        except requests.exceptions.RequestException as e:
+            st.error(f"Fel vid API anropet {e}")
 
 
 # Exempelfrågor när chatten är tom
